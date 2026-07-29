@@ -108,8 +108,8 @@ Flux-State is built with strict privacy-first guarantees:
 
 1. **Clone the Repository**:
    ```bash
-   git clone https://github.com/Vanshika-2903/hackathon-.git
-   cd hackathon-
+   git clone https://github.com/varunndevv/FluxState.git
+   cd FluxState
    ```
 
 2. **Install Dependencies**:
@@ -132,4 +132,4 @@ Flux-State is built with strict privacy-first guarantees:
    * Backend API & WebSocket running at `http://localhost:3000`
 
 ---
-*Refactored from 24-hour hackathon prototype to production portfolio architecture.*
+*Production FluxState architecture.*

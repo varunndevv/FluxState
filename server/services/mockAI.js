@@ -1,6 +1,6 @@
 /**
  * mockAI.js - Simulation Mode Data
- * Provides realistic AI responses for Flux-State hackathon demos 
+ * Provides realistic AI responses for Flux-State
  * when the Gemini API is unavailable.
  */
 
