@@ -1,0 +1,113 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap');
+@import "tailwindcss";
+@plugin "tailwindcss-animate";
+
+@theme {
+  --font-space: "Space Grotesk", sans-serif;
+  --font-inter: "Inter", sans-serif;
+  --font-geist: "Geist", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Quiet Precision Neutral Core Tokens */
+  --color-bg-void: #0A0A0B;
+  --color-bg-surface: #121214;
+  --color-bg-elevated: #18181B;
+  --color-border-hairline: #26262A;
+  --color-text-primary: #F4F4F5;
+  --color-text-secondary: #A1A1AA;
+  --color-text-tertiary: #52525B;
+
+  /* State Accents */
+  --color-accent-flow: #34D8A6;
+  --color-accent-night: #E8A855;
+  --color-accent-warning: #EAB84B;
+  --color-accent-crisis: #F2545B;
+  --color-accent-meltdown: #FF3B3B;
+}
+
+:root {
+  --bg-void: #0A0A0B;
+  --bg-surface: #121214;
+  --bg-elevated: #18181B;
+  --border-hairline: #26262A;
+  --text-primary: #F4F4F5;
+  --text-secondary: #A1A1AA;
+  --text-tertiary: #52525B;
+  
+  --accent-active: #34D8A6;
+
+  --tw-bg-color: #0A0A0B;
+  --tw-text-color: #F4F4F5;
+}
+
+::selection {
+  background: rgba(52, 216, 166, 0.25);
+  color: #FFFFFF;
+}
+
+/* Hide scrollbar while maintaining functionality */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Keyframe animations */
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.05); }
+}
+
+.pulse-critical {
+  animation: pulse-subtle 1.2s ease-in-out infinite;
+}
+
+.pulse-elevated {
+  animation: pulse-subtle 2.5s ease-in-out infinite;
+}
+
+.stress-bar-transition {
+  transition: background-color 600ms cubic-bezier(0.22, 1, 0.36, 1), width 400ms ease-out;
+}
+
+.background-tint-transition {
+  transition: background-color 600ms cubic-bezier(0.22, 1, 0.36, 1), border-color 600ms ease-out;
+}
+
+body {
+  background-color: #0A0A0B;
+  color: #F4F4F5;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  letter-spacing: -0.01em;
+}
+
+/* Quiet Precision Hairline Surface Panels */
+.glass-panel {
+  background-color: rgba(18, 18, 20, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid #26262A;
+  border-radius: 12px;
+  transition: border-color 280ms cubic-bezier(0.22, 1, 0.36, 1), background-color 280ms ease-out;
+}
+
+/* Custom minimal scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #26262A;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3F3F46;
+}
