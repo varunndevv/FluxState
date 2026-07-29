@@ -27,27 +27,27 @@ Flux-State runs a real-time feedback loop between Monaco Editor telemetry, an st
 ```mermaid
 flowchart TD
     subgraph Client ["Client Browser (Monaco IDE)"]
-        ET[Editor Telemetry\nKeystrokes, Backspaces, Pauses]
-        BIO["Optional Biometrics (Webcam)\nface-api.js + MediaPipe\n(OFF BY DEFAULT)"]
-        HUD[Bento HUD & Theme Engine]
-        PATCH[Monaco Cursor Insertion]
+        ET["Editor Telemetry<br/>Keystrokes, Backspaces, Pauses"]
+        BIO["Optional Biometrics (Webcam)<br/>face-api.js + MediaPipe<br/>(OFF BY DEFAULT)"]
+        HUD["Bento HUD & Theme Engine"]
+        PATCH["Monaco Cursor Insertion"]
     end
 
     subgraph Server ["Node.js / Express Backend"]
-        SE[State Engine\nFlow / Warning / Crisis / Dead Zone]
-        AN[Analytics Logger\nlogs/session_id.json]
+        SE["State Engine<br/>Flow / Warning / Crisis / Dead Zone"]
+        AN["Analytics Logger<br/>logs/session_id.json"]
     end
 
     subgraph AI ["AI Pipeline"]
-        GEM[Google Gemini 3.6 Flash]
+        GEM["Google Gemini 3.6 Flash"]
     end
 
-    ET -->|Socket.IO Telemetry Stream| SE
-    BIO -.->|Weighted Secondary Signal (Opt-In)| SE
-    SE -->|State Updates & Latency RTT| HUD
-    SE -->|Triggers Metrics Log| AN
-    SE -->|Friction / Dead Zone Trigger| GEM
-    GEM -->|Contextual Patch & Inline Hint| PATCH
+    ET -->|"Socket.IO Telemetry Stream"| SE
+    BIO -.->|"Weighted Secondary Signal"| SE
+    SE -->|"State Updates & Latency RTT"| HUD
+    SE -->|"Triggers Metrics Log"| AN
+    SE -->|"Friction / Dead Zone Trigger"| GEM
+    GEM -->|"Contextual Patch & Inline Hint"| PATCH
 ```
 
 ---
